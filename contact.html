@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sparkia</title>
+  <meta name="description" content="Book a demo or get in touch with Sparkia about automating your process.">
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="subpage">
+
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Sparkia home">
+        <img src="assets/logo-icon.png" alt="" class="brand-icon">
+        <img src="assets/logo-wordmark.png" alt="Sparkia" class="brand-word">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="about.html">About</a>
+        <a href="insights.html">Insights</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="btn btn-primary btn-sm active">Book a Demo</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow light">Get In Touch</p>
+        <h1>Ready to spark your <span class="gradient-text">next leap?</span></h1>
+        <p>Tell us about the process you'd like to automate. We'll come back within one business day with an honest view of complexity, effort and impact.</p>
+      </div>
+    </section>
+
+    <section class="section dark-section">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <h2>Talk to our team</h2>
+          <ul class="contact-list" style="margin-top:24px;color:rgba(255,255,255,.85);font-size:17px">
+            <li>✉ <a href="mailto:info@insparkia.com">info@insparkia.com</a></li>
+            <li>☎ <button type="button" class="phone-btn" data-tel="+917400067006" data-wa="917400067006">+91 7400067006</button></li>
+            <li>☎ <button type="button" class="phone-btn" data-tel="+966509688574" data-wa="966509688574">+966 509688574</button></li>
+            <li>in <a href="https://www.linkedin.com/company/insparkia" target="_blank" rel="noopener">LinkedIn: insparkia</a></li>
+          </ul>
+          <dialog id="contactChooser" class="chooser">
+            <h4 id="chooserNumber"></h4>
+            <p>How would you like to reach us?</p>
+            <div class="chooser-actions">
+              <a id="chooserCall" href="#" class="choice-call"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Call</a>
+              <a id="chooserWa" href="#" target="_blank" rel="noopener" class="choice-wa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1-.2-.1-1-.4-1.9-1.2-.7-.6-1.2-1.4-1.3-1.6-.1-.2 0-.4.1-.5l.4-.4.3-.4c.1-.1.1-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.1s.9 2.4 1 2.6c.1.2 1.8 2.8 4.4 3.9 2.6 1.1 2.6.7 3.1.7.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
+            </div>
+            <button type="button" class="chooser-close" id="chooserClose">Cancel</button>
+          </dialog>
+        </div>
+
+        <form class="contact-form panel-form reveal" id="contactForm">
+          <input type="hidden" name="access_key" value="5e411b03-245b-4726-aacc-1786586b2204">
+          <input type="hidden" name="subject" value="Enquiry from insparkia.com">
+          <input type="hidden" name="from_name" value="insparkia.com contact form">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+          <div class="row">
+            <label>Name<input type="text" name="name" required></label>
+            <label>Work email<input type="email" name="email" required></label>
+          </div>
+          <label>Company<input type="text" name="company"></label>
+          <label>What would you like to automate?<textarea name="message" rows="4"></textarea></label>
+          <button type="submit" class="btn btn-primary" id="contactSubmit">Book a Demo <span class="arrow">→</span></button>
+          <p class="form-note" id="formNote" hidden>Thanks! We'll be in touch shortly.</p>
+          <p class="form-note form-error" id="formError" hidden>Sorry, something went wrong. Please email info@insparkia.com instead.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <img src="assets/logo-horizontal.png" alt="Sparkia" class="footer-logo">
+        <p>Intelligent automation that turns manual work into measurable outcomes.</p>
+      </div>
+      <div><h5>Company</h5><a href="about.html">About</a><a href="insights.html">Insights</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/insparkia" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><h5>Services</h5><a href="services.html#workflows">Automated Workflows</a><a href="services.html#documents">Document Intelligence</a><a href="services.html#operations">Decision-Led Operations</a></div>
+      <div><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Sparkia. All rights reserved.</span></div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

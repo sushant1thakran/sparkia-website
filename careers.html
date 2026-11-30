@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Careers | Sparkia</title>
+  <meta name="description" content="Join Sparkia. Send your resume and help build intelligent automation for enterprises.">
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="subpage">
+
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Sparkia home">
+        <img src="assets/logo-icon.png" alt="" class="brand-icon">
+        <img src="assets/logo-wordmark.png" alt="Sparkia" class="brand-word">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="about.html">About</a>
+        <a href="insights.html">Insights</a>
+        <a href="careers.html" class="active">Careers</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book a Demo</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow light">Careers</p>
+        <h1>Build the future of <span class="gradient-text">enterprise automation</span></h1>
+        <p>We're looking for people who like measuring things, building carefully and seeing real results in real businesses.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <a href="#apply" class="btn btn-primary">Send Your Resume <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Why Sparkia</p>
+          <h2>A small team with big responsibilities</h2>
+        </div>
+        <div class="card-grid">
+          <article class="card reveal">
+            <h3>Real impact</h3>
+            <p>Your work goes live in client operations, and you see the results it delivers.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Craft over noise</h3>
+            <p>We measure before we build and review carefully, so quality is part of the process.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Room to grow</h3>
+            <p>Work across AI, automation and client delivery, with support to learn new skills.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section alt-bg">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">Open Roles</p>
+          <h2>Where you could fit</h2>
+          <p>Don't see the right role? Send your resume anyway. We keep strong profiles on file.</p>
+        </div>
+        <div class="card-grid">
+          <article class="card reveal">
+            <h3>AI Engineer</h3>
+            <p>Design and build agents that reason through multi-step business workflows.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Automation Developer</h3>
+            <p>Build reliable workflows that connect documents, systems and people.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Business Analyst</h3>
+            <p>Map processes, measure complexity and turn findings into clear plans.</p>
+          </article>
+          <article class="card reveal">
+            <h3>Solutions Consultant</h3>
+            <p>Work with leaders to scope, deliver and measure automation outcomes.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="apply">
+      <div class="container split" style="align-items:start">
+        <div class="reveal">
+          <p class="eyebrow light">Apply</p>
+          <h2 class="light">Send us your resume</h2>
+          <p>Upload your resume as a PDF or Word document (up to 5 MB). Our HR team reviews every application and will contact you if there is a fit.</p>
+          <ul class="contact-list" style="margin-top:24px;color:rgba(255,255,255,.85);font-size:17px">
+            <li>✉ Applications go to <a href="mailto:HR@insparkia.com">HR@insparkia.com</a></li>
+          </ul>
+        </div>
+
+        <form class="contact-form reveal" id="careersForm">
+          <input type="hidden" name="access_key" value="HR_ACCESS_KEY">
+          <input type="hidden" name="subject" value="New job application from insparkia.com">
+          <input type="hidden" name="from_name" value="insparkia.com careers">
+          <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none">
+          <div class="row">
+            <label>Full name<input type="text" name="name" required></label>
+            <label>Email<input type="email" name="email" required></label>
+          </div>
+          <div class="row">
+            <label>Phone<input type="tel" name="phone" required></label>
+            <label>Role applying for
+              <select name="position" required>
+                <option value="">Select a role</option>
+                <option>AI Engineer</option>
+                <option>Automation Developer</option>
+                <option>Business Analyst</option>
+                <option>Solutions Consultant</option>
+                <option>Other / General application</option>
+              </select>
+            </label>
+          </div>
+          <label>LinkedIn or portfolio (optional)<input type="url" name="profile" placeholder="https://"></label>
+          <label>Resume (PDF or Word, max 5 MB)<input type="file" name="resume" id="resumeInput" accept=".pdf,.doc,.docx" required></label>
+          <label>Anything you'd like us to know (optional)<textarea name="message" rows="4"></textarea></label>
+          <button type="submit" class="btn btn-primary" id="careersSubmit">Submit Application <span class="arrow">→</span></button>
+          <p class="form-note" id="careersNote" hidden>Thank you! Your application has been sent to our HR team.</p>
+          <p class="form-note form-error" id="careersError" hidden>Sorry, your application could not be sent. Please email HR@insparkia.com directly.</p>
+          <p class="form-note form-error" id="careersSize" hidden>That file is larger than 5 MB. Please choose a smaller file.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <img src="assets/logo-horizontal.png" alt="Sparkia" class="footer-logo">
+        <p>Intelligent automation that turns manual work into measurable outcomes.</p>
+      </div>
+      <div><h5>Company</h5><a href="about.html">About</a><a href="insights.html">Insights</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/insparkia" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><h5>Services</h5><a href="services.html#workflows">Automated Workflows</a><a href="services.html#documents">Document Intelligence</a><a href="services.html#operations">Decision-Led Operations</a></div>
+      <div><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Sparkia. All rights reserved.</span></div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+  <script>
+    const careersForm = document.getElementById('careersForm');
+    const resumeInput = document.getElementById('resumeInput');
+    const submitBtn = document.getElementById('careersSubmit');
+    const note = document.getElementById('careersNote');
+    const errNote = document.getElementById('careersError');
+    const sizeNote = document.getElementById('careersSize');
+    careersForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      note.hidden = errNote.hidden = sizeNote.hidden = true;
+      const file = resumeInput.files[0];
+      if (file && file.size > 5 * 1024 * 1024) { sizeNote.hidden = false; return; }
+      submitBtn.disabled = true;
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          body: new FormData(careersForm)
+        });
+        const data = await res.json();
+        if (!data.success) throw new Error(data.message || 'Submission failed');
+        note.hidden = false;
+        careersForm.reset();
+      } catch (_) {
+        errNote.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

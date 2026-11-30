@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Article | Sparkia</title>
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="subpage">
+
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Sparkia home">
+        <img src="assets/logo-icon.png" alt="" class="brand-icon">
+        <img src="assets/logo-wordmark.png" alt="Sparkia" class="brand-word">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="about.html">About</a>
+        <a href="insights.html" class="active">Insights</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book a Demo</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero article-hero" id="articleHero">
+      <div class="container narrow">
+        <a href="insights.html" class="back-link">← All insights</a>
+        <p class="eyebrow light" id="aCat"></p>
+        <h1 id="aTitle"></h1>
+        <div class="article-meta" id="aMeta"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container narrow">
+        <article class="article-body" id="aBody"></article>
+        <div class="share">
+          <span>Share this article</span>
+          <button class="btn btn-ghost-dark btn-sm" id="copyLink">Copy link</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section insights">
+      <div class="container">
+        <div class="insights-head">
+          <div><p class="eyebrow">Keep Reading</p><h2>More insights</h2></div>
+          <a href="insights.html" class="link-arrow">View all articles →</a>
+        </div>
+        <div class="posts" id="related"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h3>Want to see this in action?</h3>
+        <p>Talk to us about the process you'd like to automate.</p>
+        <a href="contact.html" class="btn btn-primary">Book a Demo <span class="arrow">→</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <img src="assets/logo-horizontal.png" alt="Sparkia" class="footer-logo">
+        <p>Intelligent automation that turns manual work into measurable outcomes.</p>
+      </div>
+      <div><h5>Company</h5><a href="about.html">About</a><a href="insights.html">Insights</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/insparkia" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><h5>Services</h5><a href="services.html#workflows">Automated Workflows</a><a href="services.html#documents">Document Intelligence</a><a href="services.html#operations">Decision-Led Operations</a></div>
+      <div><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Sparkia. All rights reserved.</span></div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+  <script src="insights-data.js"></script>
+  <script>
+    const id = new URLSearchParams(location.search).get('id');
+    const a = INSIGHTS.find(x => x.id === id) || INSIGHTS[0];
+    document.title = `${a.title} | Sparkia`;
+    document.getElementById('articleHero').classList.add(a.theme);
+    document.getElementById('aCat').textContent = a.category;
+    document.getElementById('aTitle').textContent = a.title;
+    document.getElementById('aMeta').innerHTML =
+      `<span class="avatar">${a.author[0]}</span><span>${a.author}</span><span>·</span><time datetime="${a.date}">${formatDate(a.date)}</time><span>·</span><span>${a.readTime} min read</span>`;
+    document.getElementById('aBody').innerHTML = a.body;
+    const others = INSIGHTS.filter(x => x.id !== a.id);
+    const related = [...others.filter(x => x.category === a.category), ...others.filter(x => x.category !== a.category)].slice(0, 3);
+    document.getElementById('related').innerHTML = related.map(postCard).join('');
+    document.getElementById('copyLink').addEventListener('click', e => {
+      navigator.clipboard?.writeText(location.href).then(() => { e.target.textContent = 'Link copied!'; });
+    });
+  </script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

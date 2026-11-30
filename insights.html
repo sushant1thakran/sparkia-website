@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Insights | Sparkia</title>
+  <meta name="description" content="Articles and ideas on AI agents, automation and intelligent operations from the Sparkia team.">
+  <link rel="icon" type="image/png" href="assets/logo-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body class="subpage">
+
+  <header class="site-header" id="header">
+    <div class="container nav">
+      <a href="index.html" class="brand" aria-label="Sparkia home">
+        <img src="assets/logo-icon.png" alt="" class="brand-icon">
+        <img src="assets/logo-wordmark.png" alt="Sparkia" class="brand-word">
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="services.html">Services</a>
+        <a href="solutions.html">Solutions</a>
+        <a href="about.html">About</a>
+        <a href="insights.html" class="active">Insights</a>
+        <a href="careers.html">Careers</a>
+        <a href="contact.html" class="btn btn-primary btn-sm">Book a Demo</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow light">Insights</p>
+        <h1>Ideas on AI, automation <span class="gradient-text">and what's next</span></h1>
+        <p>Practical thinking from the Sparkia team on building intelligent operations.</p>
+      </div>
+    </section>
+
+    <section class="section insights">
+      <div class="container">
+        <div class="filters" id="filters" role="tablist" aria-label="Filter articles by category"></div>
+        <div class="posts" id="allPosts"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container">
+        <h3>Get new insights in your inbox.</h3>
+        <p>One short email a month. No spam, unsubscribe anytime.</p>
+        <form class="subscribe" id="subscribeForm">
+          <input type="email" placeholder="Your work email" required aria-label="Email address">
+          <button class="btn btn-primary" type="submit">Subscribe</button>
+        </form>
+        <p class="form-note" id="subscribeNote" hidden>Thanks, you're subscribed!</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <img src="assets/logo-horizontal.png" alt="Sparkia" class="footer-logo">
+        <p>Intelligent automation that turns manual work into measurable outcomes.</p>
+      </div>
+      <div><h5>Company</h5><a href="about.html">About</a><a href="insights.html">Insights</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/company/insparkia" target="_blank" rel="noopener">LinkedIn</a></div>
+      <div><h5>Services</h5><a href="services.html#workflows">Automated Workflows</a><a href="services.html#documents">Document Intelligence</a><a href="services.html#operations">Decision-Led Operations</a></div>
+      <div><h5>Legal</h5><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a></div>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="year"></span> Sparkia. All rights reserved.</span></div>
+  </footer>
+
+  <a href="#top" class="to-top" id="toTop" aria-label="Back to top">↑</a>
+  <script src="insights-data.js"></script>
+  <script>
+    const grid = document.getElementById('allPosts');
+    const filters = document.getElementById('filters');
+    const cats = ['All', ...new Set(INSIGHTS.map(a => a.category))];
+    const render = cat => {
+      grid.innerHTML = INSIGHTS.filter(a => cat === 'All' || a.category === cat).map(postCard).join('');
+      filters.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.cat === cat));
+    };
+    filters.innerHTML = cats.map(c => `<button role="tab" data-cat="${c}">${c}</button>`).join('');
+    filters.addEventListener('click', e => { if (e.target.dataset.cat) render(e.target.dataset.cat); });
+    render('All');
+    document.getElementById('subscribeForm').addEventListener('submit', e => {
+      e.preventDefault(); e.target.reset(); document.getElementById('subscribeNote').hidden = false;
+    });
+  </script>
+  <script src="script.js?v=3"></script>
+</body>
+</html>

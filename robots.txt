@@ -1,0 +1,5 @@
+# Insparkia - allow all public pages to be crawled
+User-agent: *
+Allow: /
+
+Sitemap: https://insparkia.com/sitemap.xml
